@@ -1,3 +1,6 @@
 Tooltip_EN = {
-    Tooltip_LCCSC_Unbrewed = "Grounds and water, ready to brew. Heat on a stove, campfire or grill until cooked. Don't leave it on too long or it burns.",
+    Tooltip_LCCSC_ColdWater = "Heat on a stove, campfire or grill until hot.",
+    Tooltip_LCCSC_HotWater = "Ready to brew. Use with a French press, pour over, Chemex or Aeropress.",
+    Tooltip_LCCSC_PotFilled = "Grounds and water. Heat on a stove, campfire or grill to brew.",
+    Tooltip_LCCSC_PotBrewed = "Brewed. Pour into a mug or portable cup.",
 }

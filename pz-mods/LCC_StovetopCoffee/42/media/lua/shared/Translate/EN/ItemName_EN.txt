@@ -1,4 +1,10 @@
 ItemName_EN = {
-    ItemName_LastCupCoffee.LCCSC_CupCoffeeUnbrewed = "Mug of Unbrewed Coffee",
-    ItemName_LastCupCoffee.LCCSC_PortableCupUnbrewed = "Portable Cup of Unbrewed Coffee",
+    ItemName_LastCupCoffee.LCCSC_SaucepanColdWater = "Saucepan of Water (for Coffee)",
+    ItemName_LastCupCoffee.LCCSC_SaucepanHotWater = "Saucepan of Hot Water",
+    ItemName_LastCupCoffee.LCCSC_KettleColdWater = "Kettle of Water (for Coffee)",
+    ItemName_LastCupCoffee.LCCSC_KettleHotWater = "Kettle of Hot Water",
+    ItemName_LastCupCoffee.LCCSC_MokaPotFilled = "Moka Pot (Filled)",
+    ItemName_LastCupCoffee.LCCSC_MokaPotBrewed = "Moka Pot of Coffee",
+    ItemName_LastCupCoffee.LCCSC_TurkishPotFilled = "Turkish Coffee Pot (Filled)",
+    ItemName_LastCupCoffee.LCCSC_TurkishPotBrewed = "Turkish Coffee Pot of Coffee",
 }

@@ -8,44 +8,144 @@ module LastCupCoffee
     /*
         Last Cup Coffee - Stovetop Brewing (patch)
 
-        Redefines the six manual brewing recipes under their original names,
-        so the Barista Recipes magazine still teaches them. Changes:
-          - no Deluxe coffee machine, portafilter, tamper or precision scale
-          - done at any surface with the method's own tool
-          - makes an "unbrewed" mug that must be heated on a stove, campfire
-            or grill; once cooked it turns into the mod's normal full mug
+        No coffee machine, portafilter, tamper or scale for the six manual
+        methods. The heat source warms a vessel, never the mug:
+
+        French press / pour over / Chemex / Aeropress
+          1. Put Water On for Coffee: saucepan or kettle holding 0.5 L water
+          2. heat it on a stove, campfire or grill -> hot water
+          3. original recipe: hot water + grounds + tool + mug -> coffee,
+             saucepan/kettle handed back empty
+
+        Moka pot / Turkish coffee
+          1. original recipe: pot + grounds + water -> filled pot
+          2. heat it on a stove, campfire or grill -> brewed pot
+          3. Pour Moka Pot / Pour Turkish Coffee: brewed pot + mug -> coffee,
+             pot handed back
+
+        The six original recipe names are kept, so the Barista Recipes
+        magazine still teaches them.
     */
 
-    item LCCSC_CupCoffeeUnbrewed
+    item LCCSC_SaucepanColdWater
     {
         DisplayCategory = Food,
         ItemType = base:food,
         CantEat = true,
-        Icon = LCC_CupCoffee,
-        StaticModel = LCC_MugWhite_DrinkHand,
-        WorldStaticModel = LCC_Taza,
-        Weight = 0.25,
+        Icon = Saucepan,
+        Weight = 1.5,
         IsCookable = true,
-        MinutesToCook = 15,
-        MinutesToBurn = 60,
-        ReplaceOnCooked = LastCupCoffee.LCC_CupCoffeeFull,
-        Tooltip = Tooltip_LCCSC_Unbrewed,
+        MinutesToCook = 10,
+        MinutesToBurn = 1440,
+        ReplaceOnCooked = LastCupCoffee.LCCSC_SaucepanHotWater,
+        Tooltip = Tooltip_LCCSC_ColdWater,
     }
 
-    item LCCSC_PortableCupUnbrewed
+    item LCCSC_SaucepanHotWater
     {
         DisplayCategory = Food,
         ItemType = base:food,
         CantEat = true,
-        Icon = LCC_PortableCup,
-        StaticModel = LCC_Vaso_Hand,
-        WorldStaticModel = LCC_Vaso,
-        Weight = 0.45,
+        Icon = Saucepan,
+        Weight = 1.5,
+        Tooltip = Tooltip_LCCSC_HotWater,
+    }
+
+    item LCCSC_KettleColdWater
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        CantEat = true,
+        Icon = Kettle,
+        Weight = 1.5,
         IsCookable = true,
-        MinutesToCook = 15,
-        MinutesToBurn = 60,
-        ReplaceOnCooked = LastCupCoffee.LCC_PortableCupFull,
-        Tooltip = Tooltip_LCCSC_Unbrewed,
+        MinutesToCook = 10,
+        MinutesToBurn = 1440,
+        ReplaceOnCooked = LastCupCoffee.LCCSC_KettleHotWater,
+        Tooltip = Tooltip_LCCSC_ColdWater,
+    }
+
+    item LCCSC_KettleHotWater
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        CantEat = true,
+        Icon = Kettle,
+        Weight = 1.5,
+        Tooltip = Tooltip_LCCSC_HotWater,
+    }
+
+    item LCCSC_MokaPotFilled
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        CantEat = true,
+        Icon = LCC_MokaPot,
+        Weight = 1.2,
+        IsCookable = true,
+        MinutesToCook = 10,
+        MinutesToBurn = 1440,
+        ReplaceOnCooked = LastCupCoffee.LCCSC_MokaPotBrewed,
+        Tooltip = Tooltip_LCCSC_PotFilled,
+    }
+
+    item LCCSC_MokaPotBrewed
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        CantEat = true,
+        Icon = LCC_MokaPot,
+        Weight = 1.2,
+        Tooltip = Tooltip_LCCSC_PotBrewed,
+    }
+
+    item LCCSC_TurkishPotFilled
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        CantEat = true,
+        Icon = LCC_TurkishCoffee,
+        Weight = 0.6,
+        IsCookable = true,
+        MinutesToCook = 10,
+        MinutesToBurn = 1440,
+        ReplaceOnCooked = LastCupCoffee.LCCSC_TurkishPotBrewed,
+        Tooltip = Tooltip_LCCSC_PotFilled,
+    }
+
+    item LCCSC_TurkishPotBrewed
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        CantEat = true,
+        Icon = LCC_TurkishCoffee,
+        Weight = 0.6,
+        Tooltip = Tooltip_LCCSC_PotBrewed,
+    }
+
+    craftRecipe LCCSC_PutWaterOnForCoffee
+    {
+        timedAction = Making,
+        Icon = Saucepan,
+        time = 30,
+        NeedToBeLearn = false,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Barista,
+        inputs
+        {
+            item 1 [Base.Saucepan;Base.Kettle] mode:destroy mappers[vessel],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 mapper:vessel,
+        }
+        itemMapper vessel
+        {
+            LastCupCoffee.LCCSC_SaucepanColdWater = Base.Saucepan,
+            LastCupCoffee.LCCSC_KettleColdWater = Base.Kettle,
+            default = LastCupCoffee.LCCSC_SaucepanColdWater,
+        }
     }
 
     craftRecipe LCC_PrepareFrenchPress
@@ -61,18 +161,24 @@ module LastCupCoffee
             item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
             item 1 [LastCupCoffee.LCC_BagCoffeeGroundUses],
             item 1 [LastCupCoffee.LCC_FrenchPressTool] mode:keep,
-            item 1 [*],
-            -fluid 0.5 categories[Water] mode:mixture,
+            item 1 [LastCupCoffee.LCCSC_SaucepanHotWater;LastCupCoffee.LCCSC_KettleHotWater] mode:destroy mappers[vessel],
         }
         outputs
         {
             item 1 mapper:coffeeCup,
+            item 1 mapper:vessel,
         }
         itemMapper coffeeCup
         {
-            LastCupCoffee.LCCSC_CupCoffeeUnbrewed = LastCupCoffee.LCC_CupCoffee,
-            LastCupCoffee.LCCSC_PortableCupUnbrewed = LastCupCoffee.LCC_PortableCup,
-            default = LastCupCoffee.LCCSC_CupCoffeeUnbrewed,
+            LastCupCoffee.LCC_CupCoffeeFull = LastCupCoffee.LCC_CupCoffee,
+            LastCupCoffee.LCC_PortableCupFull = LastCupCoffee.LCC_PortableCup,
+            default = LastCupCoffee.LCC_CupCoffeeFull,
+        }
+        itemMapper vessel
+        {
+            Base.Saucepan = LastCupCoffee.LCCSC_SaucepanHotWater,
+            Base.Kettle = LastCupCoffee.LCCSC_KettleHotWater,
+            default = Base.Saucepan,
         }
     }
 
@@ -89,18 +195,24 @@ module LastCupCoffee
             item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
             item 1 [LastCupCoffee.LCC_BagCoffeeGroundUses],
             item 1 [LastCupCoffee.LCC_PourOverTool] mode:keep,
-            item 1 [*],
-            -fluid 0.5 categories[Water] mode:mixture,
+            item 1 [LastCupCoffee.LCCSC_SaucepanHotWater;LastCupCoffee.LCCSC_KettleHotWater] mode:destroy mappers[vessel],
         }
         outputs
         {
             item 1 mapper:coffeeCup,
+            item 1 mapper:vessel,
         }
         itemMapper coffeeCup
         {
-            LastCupCoffee.LCCSC_CupCoffeeUnbrewed = LastCupCoffee.LCC_CupCoffee,
-            LastCupCoffee.LCCSC_PortableCupUnbrewed = LastCupCoffee.LCC_PortableCup,
-            default = LastCupCoffee.LCCSC_CupCoffeeUnbrewed,
+            LastCupCoffee.LCC_CupCoffeeFull = LastCupCoffee.LCC_CupCoffee,
+            LastCupCoffee.LCC_PortableCupFull = LastCupCoffee.LCC_PortableCup,
+            default = LastCupCoffee.LCC_CupCoffeeFull,
+        }
+        itemMapper vessel
+        {
+            Base.Saucepan = LastCupCoffee.LCCSC_SaucepanHotWater,
+            Base.Kettle = LastCupCoffee.LCCSC_KettleHotWater,
+            default = Base.Saucepan,
         }
     }
 
@@ -117,18 +229,24 @@ module LastCupCoffee
             item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
             item 1 [LastCupCoffee.LCC_BagCoffeeGroundUses],
             item 1 [LastCupCoffee.LCC_ChemexTool] mode:keep,
-            item 1 [*],
-            -fluid 0.5 categories[Water] mode:mixture,
+            item 1 [LastCupCoffee.LCCSC_SaucepanHotWater;LastCupCoffee.LCCSC_KettleHotWater] mode:destroy mappers[vessel],
         }
         outputs
         {
             item 1 mapper:coffeeCup,
+            item 1 mapper:vessel,
         }
         itemMapper coffeeCup
         {
-            LastCupCoffee.LCCSC_CupCoffeeUnbrewed = LastCupCoffee.LCC_CupCoffee,
-            LastCupCoffee.LCCSC_PortableCupUnbrewed = LastCupCoffee.LCC_PortableCup,
-            default = LastCupCoffee.LCCSC_CupCoffeeUnbrewed,
+            LastCupCoffee.LCC_CupCoffeeFull = LastCupCoffee.LCC_CupCoffee,
+            LastCupCoffee.LCC_PortableCupFull = LastCupCoffee.LCC_PortableCup,
+            default = LastCupCoffee.LCC_CupCoffeeFull,
+        }
+        itemMapper vessel
+        {
+            Base.Saucepan = LastCupCoffee.LCCSC_SaucepanHotWater,
+            Base.Kettle = LastCupCoffee.LCCSC_KettleHotWater,
+            default = Base.Saucepan,
         }
     }
 
@@ -145,18 +263,24 @@ module LastCupCoffee
             item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
             item 1 [LastCupCoffee.LCC_BagCoffeeGroundUses],
             item 1 [LastCupCoffee.LCC_AeropressTool] mode:keep,
-            item 1 [*],
-            -fluid 0.5 categories[Water] mode:mixture,
+            item 1 [LastCupCoffee.LCCSC_SaucepanHotWater;LastCupCoffee.LCCSC_KettleHotWater] mode:destroy mappers[vessel],
         }
         outputs
         {
             item 1 mapper:coffeeCup,
+            item 1 mapper:vessel,
         }
         itemMapper coffeeCup
         {
-            LastCupCoffee.LCCSC_CupCoffeeUnbrewed = LastCupCoffee.LCC_CupCoffee,
-            LastCupCoffee.LCCSC_PortableCupUnbrewed = LastCupCoffee.LCC_PortableCup,
-            default = LastCupCoffee.LCCSC_CupCoffeeUnbrewed,
+            LastCupCoffee.LCC_CupCoffeeFull = LastCupCoffee.LCC_CupCoffee,
+            LastCupCoffee.LCC_PortableCupFull = LastCupCoffee.LCC_PortableCup,
+            default = LastCupCoffee.LCC_CupCoffeeFull,
+        }
+        itemMapper vessel
+        {
+            Base.Saucepan = LastCupCoffee.LCCSC_SaucepanHotWater,
+            Base.Kettle = LastCupCoffee.LCCSC_KettleHotWater,
+            default = Base.Saucepan,
         }
     }
 
@@ -170,21 +294,40 @@ module LastCupCoffee
         category = Barista,
         inputs
         {
-            item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
             item 1 [LastCupCoffee.LCC_BagCoffeeGroundUses],
-            item 1 [LastCupCoffee.LCC_MokaPot] mode:keep,
+            item 1 [LastCupCoffee.LCC_MokaPot] mode:destroy,
             item 1 [*],
             -fluid 0.5 categories[Water] mode:mixture,
         }
         outputs
         {
+            item 1 LastCupCoffee.LCCSC_MokaPotFilled,
+        }
+    }
+
+    craftRecipe LCCSC_PourMokaPot
+    {
+        timedAction = Making,
+        Icon = LCC_MokaPot,
+        time = 40,
+        NeedToBeLearn = false,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Barista,
+        inputs
+        {
+            item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
+            item 1 [LastCupCoffee.LCCSC_MokaPotBrewed] mode:destroy,
+        }
+        outputs
+        {
             item 1 mapper:coffeeCup,
+            item 1 LastCupCoffee.LCC_MokaPot,
         }
         itemMapper coffeeCup
         {
-            LastCupCoffee.LCCSC_CupCoffeeUnbrewed = LastCupCoffee.LCC_CupCoffee,
-            LastCupCoffee.LCCSC_PortableCupUnbrewed = LastCupCoffee.LCC_PortableCup,
-            default = LastCupCoffee.LCCSC_CupCoffeeUnbrewed,
+            LastCupCoffee.LCC_CupCoffeeFull = LastCupCoffee.LCC_CupCoffee,
+            LastCupCoffee.LCC_PortableCupFull = LastCupCoffee.LCC_PortableCup,
+            default = LastCupCoffee.LCC_CupCoffeeFull,
         }
     }
 
@@ -198,21 +341,40 @@ module LastCupCoffee
         category = Barista,
         inputs
         {
-            item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
             item 1 [LastCupCoffee.LCC_BagCoffeeGroundUses],
-            item 1 [LastCupCoffee.LCC_TurkishCoffeePot] mode:keep,
+            item 1 [LastCupCoffee.LCC_TurkishCoffeePot] mode:destroy,
             item 1 [*],
             -fluid 0.5 categories[Water] mode:mixture,
         }
         outputs
         {
+            item 1 LastCupCoffee.LCCSC_TurkishPotFilled,
+        }
+    }
+
+    craftRecipe LCCSC_PourTurkishCoffee
+    {
+        timedAction = Making,
+        Icon = LCC_TurkishCoffee,
+        time = 40,
+        NeedToBeLearn = false,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Barista,
+        inputs
+        {
+            item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
+            item 1 [LastCupCoffee.LCCSC_TurkishPotBrewed] mode:destroy,
+        }
+        outputs
+        {
             item 1 mapper:coffeeCup,
+            item 1 LastCupCoffee.LCC_TurkishCoffeePot,
         }
         itemMapper coffeeCup
         {
-            LastCupCoffee.LCCSC_CupCoffeeUnbrewed = LastCupCoffee.LCC_CupCoffee,
-            LastCupCoffee.LCCSC_PortableCupUnbrewed = LastCupCoffee.LCC_PortableCup,
-            default = LastCupCoffee.LCCSC_CupCoffeeUnbrewed,
+            LastCupCoffee.LCC_CupCoffeeFull = LastCupCoffee.LCC_CupCoffee,
+            LastCupCoffee.LCC_PortableCupFull = LastCupCoffee.LCC_PortableCup,
+            default = LastCupCoffee.LCC_CupCoffeeFull,
         }
     }
 }
