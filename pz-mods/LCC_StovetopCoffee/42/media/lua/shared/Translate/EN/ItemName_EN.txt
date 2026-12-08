@@ -1,0 +1,4 @@
+ItemName_EN = {
+    ItemName_LastCupCoffee.LCCSC_CupCoffeeUnbrewed = "Mug of Unbrewed Coffee",
+    ItemName_LastCupCoffee.LCCSC_PortableCupUnbrewed = "Portable Cup of Unbrewed Coffee",
+}

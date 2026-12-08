@@ -1,0 +1,218 @@
+module LastCupCoffee
+{
+    imports
+    {
+        Base
+    }
+
+    /*
+        Last Cup Coffee - Stovetop Brewing (patch)
+
+        Redefines the six manual brewing recipes under their original names,
+        so the Barista Recipes magazine still teaches them. Changes:
+          - no Deluxe coffee machine, portafilter, tamper or precision scale
+          - done at any surface with the method's own tool
+          - makes an "unbrewed" mug that must be heated on a stove, campfire
+            or grill; once cooked it turns into the mod's normal full mug
+    */
+
+    item LCCSC_CupCoffeeUnbrewed
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        CantEat = true,
+        Icon = LCC_CupCoffee,
+        StaticModel = LCC_MugWhite_DrinkHand,
+        WorldStaticModel = LCC_Taza,
+        Weight = 0.25,
+        IsCookable = true,
+        MinutesToCook = 15,
+        MinutesToBurn = 60,
+        ReplaceOnCooked = LastCupCoffee.LCC_CupCoffeeFull,
+        Tooltip = Tooltip_LCCSC_Unbrewed,
+    }
+
+    item LCCSC_PortableCupUnbrewed
+    {
+        DisplayCategory = Food,
+        ItemType = base:food,
+        CantEat = true,
+        Icon = LCC_PortableCup,
+        StaticModel = LCC_Vaso_Hand,
+        WorldStaticModel = LCC_Vaso,
+        Weight = 0.45,
+        IsCookable = true,
+        MinutesToCook = 15,
+        MinutesToBurn = 60,
+        ReplaceOnCooked = LastCupCoffee.LCC_PortableCupFull,
+        Tooltip = Tooltip_LCCSC_Unbrewed,
+    }
+
+    craftRecipe LCC_PrepareFrenchPress
+    {
+        timedAction = Making,
+        Icon = LCC_FrenchPress,
+        time = 150,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Barista,
+        inputs
+        {
+            item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
+            item 1 [LastCupCoffee.LCC_BagCoffeeGroundUses],
+            item 1 [LastCupCoffee.LCC_FrenchPressTool] mode:keep,
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 mapper:coffeeCup,
+        }
+        itemMapper coffeeCup
+        {
+            LastCupCoffee.LCCSC_CupCoffeeUnbrewed = LastCupCoffee.LCC_CupCoffee,
+            LastCupCoffee.LCCSC_PortableCupUnbrewed = LastCupCoffee.LCC_PortableCup,
+            default = LastCupCoffee.LCCSC_CupCoffeeUnbrewed,
+        }
+    }
+
+    craftRecipe LCC_PreparePourOver
+    {
+        timedAction = Making,
+        Icon = LCC_PourOver,
+        time = 140,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Barista,
+        inputs
+        {
+            item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
+            item 1 [LastCupCoffee.LCC_BagCoffeeGroundUses],
+            item 1 [LastCupCoffee.LCC_PourOverTool] mode:keep,
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 mapper:coffeeCup,
+        }
+        itemMapper coffeeCup
+        {
+            LastCupCoffee.LCCSC_CupCoffeeUnbrewed = LastCupCoffee.LCC_CupCoffee,
+            LastCupCoffee.LCCSC_PortableCupUnbrewed = LastCupCoffee.LCC_PortableCup,
+            default = LastCupCoffee.LCCSC_CupCoffeeUnbrewed,
+        }
+    }
+
+    craftRecipe LCC_PrepareChemex
+    {
+        timedAction = Making,
+        Icon = LCC_Chemex,
+        time = 160,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Barista,
+        inputs
+        {
+            item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
+            item 1 [LastCupCoffee.LCC_BagCoffeeGroundUses],
+            item 1 [LastCupCoffee.LCC_ChemexTool] mode:keep,
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 mapper:coffeeCup,
+        }
+        itemMapper coffeeCup
+        {
+            LastCupCoffee.LCCSC_CupCoffeeUnbrewed = LastCupCoffee.LCC_CupCoffee,
+            LastCupCoffee.LCCSC_PortableCupUnbrewed = LastCupCoffee.LCC_PortableCup,
+            default = LastCupCoffee.LCCSC_CupCoffeeUnbrewed,
+        }
+    }
+
+    craftRecipe LCC_PrepareAeropress
+    {
+        timedAction = Making,
+        Icon = LCC_Aeropress,
+        time = 130,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Barista,
+        inputs
+        {
+            item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
+            item 1 [LastCupCoffee.LCC_BagCoffeeGroundUses],
+            item 1 [LastCupCoffee.LCC_AeropressTool] mode:keep,
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 mapper:coffeeCup,
+        }
+        itemMapper coffeeCup
+        {
+            LastCupCoffee.LCCSC_CupCoffeeUnbrewed = LastCupCoffee.LCC_CupCoffee,
+            LastCupCoffee.LCCSC_PortableCupUnbrewed = LastCupCoffee.LCC_PortableCup,
+            default = LastCupCoffee.LCCSC_CupCoffeeUnbrewed,
+        }
+    }
+
+    craftRecipe LCC_PrepareMokaPotCoffee
+    {
+        timedAction = Making,
+        Icon = LCC_MokaPot,
+        time = 130,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Barista,
+        inputs
+        {
+            item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
+            item 1 [LastCupCoffee.LCC_BagCoffeeGroundUses],
+            item 1 [LastCupCoffee.LCC_MokaPot] mode:keep,
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 mapper:coffeeCup,
+        }
+        itemMapper coffeeCup
+        {
+            LastCupCoffee.LCCSC_CupCoffeeUnbrewed = LastCupCoffee.LCC_CupCoffee,
+            LastCupCoffee.LCCSC_PortableCupUnbrewed = LastCupCoffee.LCC_PortableCup,
+            default = LastCupCoffee.LCCSC_CupCoffeeUnbrewed,
+        }
+    }
+
+    craftRecipe LCC_PrepareTurkishCoffee
+    {
+        timedAction = Making,
+        Icon = LCC_TurkishCoffee,
+        time = 150,
+        NeedToBeLearn = true,
+        Tags = AnySurfaceCraft;Cooking,
+        category = Barista,
+        inputs
+        {
+            item 1 [LastCupCoffee.LCC_CupCoffee;LastCupCoffee.LCC_PortableCup] mode:destroy mappers[coffeeCup],
+            item 1 [LastCupCoffee.LCC_BagCoffeeGroundUses],
+            item 1 [LastCupCoffee.LCC_TurkishCoffeePot] mode:keep,
+            item 1 [*],
+            -fluid 0.5 categories[Water] mode:mixture,
+        }
+        outputs
+        {
+            item 1 mapper:coffeeCup,
+        }
+        itemMapper coffeeCup
+        {
+            LastCupCoffee.LCCSC_CupCoffeeUnbrewed = LastCupCoffee.LCC_CupCoffee,
+            LastCupCoffee.LCCSC_PortableCupUnbrewed = LastCupCoffee.LCC_PortableCup,
+            default = LastCupCoffee.LCCSC_CupCoffeeUnbrewed,
+        }
+    }
+}

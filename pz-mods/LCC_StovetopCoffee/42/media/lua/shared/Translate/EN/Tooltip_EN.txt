@@ -1,0 +1,3 @@
+Tooltip_EN = {
+    Tooltip_LCCSC_Unbrewed = "Grounds and water, ready to brew. Heat on a stove, campfire or grill until cooked. Don't leave it on too long or it burns.",
+}

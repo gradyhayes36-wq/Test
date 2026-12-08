@@ -1,0 +1,6 @@
+name=Last Cup Coffee - Stovetop Brewing
+id=LCC_StovetopCoffee
+description=Patch for Last Cup Coffee. The manual brewing methods (French press, pour over, Chemex, Aeropress, moka pot, Turkish coffee) no longer need a coffee machine, portafilter, tamper or scale. Brew at any surface, then heat the mug on a stove, campfire or grill to finish it.
+require=\LastCupCoffee
+loadModAfter=\LastCupCoffee
+versionMin=42.0.0
